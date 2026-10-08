@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ML Market - Marketplace</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <div class="top-bar">
+        <div class="logo">ML <span>Market</span></div>
+
+        <div class="search-box">
+            <input type="text" id="searchInput"
+                   placeholder="Rechercher un produit...">
+            <button onclick="searchProducts()">🔍</button>
+        </div>
+
+        <div class="header-actions">
+            <button onclick="openLogin()">👤 Connexion</button>
+            <button onclick="openCart()">🛒 Panier (<span id="cartCount">0</span>)</button>
+        </div>
+    </div>
+
+    <nav>
+        <button onclick="filterProducts('all')">Accueil</button>
+        <button onclick="filterProducts('electronique')">Électronique</button>
+        <button onclick="filterProducts('mode')">Mode</button>
+        <button onclick="filterProducts('maison')">Maison</button>
+        <button onclick="filterProducts('telephone')">Téléphones</button>
+        <button onclick="filterProducts('auto')">Automobile</button>
+        <button onclick="filterProducts('agriculture')">Agriculture</button>
+        <button onclick="filterProducts('autres')">Autres</button>
+    </nav>
+</header>
+
+<section class="hero">
+    <div>
+        <h1>Bienvenue sur ML Market</h1>
+        <p>Achetez et vendez facilement au Mali</p>
+        <button class="main-btn" onclick="scrollToProducts()">
+            Découvrir les produits
+        </button>
+    </div>
+</section>
+
+<section class="categories">
+    <h2>Catégories populaires</h2>
+
+    <div class="category-grid">
+
+        <div class="category" onclick="filterProducts('electronique')">
+            📱
+            <h3>Électronique</h3>
+        </div>
+
+        <div class="category" onclick="filterProducts('mode')">
+            👕
+            <h3>Mode</h3>
+        </div>
+
+        <div class="category" onclick="filterProducts('maison')">
+            🏠
+            <h3>Maison</h3>
+        </div>
+
+        <div class="category" onclick="filterProducts('auto')">
+            🚗
+            <h3>Automobile</h3>
+        </div>
+
+        <div class="category" onclick="filterProducts('agriculture')">
+            🌾
+            <h3>Agriculture</h3>
+        </div>
+
+        <div class="category" onclick="filterProducts('autres')">
+            🛍️
+            <h3>Autres</h3>
+        </div>
+
+    </div>
+</section>
+
+<section class="products-section" id="productsSection">
+
+    <div class="section-title">
+        <h2>Produits populaires</h2>
+        <select id="sortSelect" onchange="sortProducts()">
+            <option value="default">Trier</option>
+            <option value="price-low">Prix croissant</option>
+            <option value="price-high">Prix décroissant</option>
+        </select>
+    </div>
+
+    <div id="products" class="product-grid"></div>
+
+</section>
+
+<section class="seller-section">
+
+    <div>
+        <h2>Vous êtes vendeur ?</h2>
+        <p>
+            Publiez vos produits sur ML Market et trouvez de nouveaux clients.
+        </p>
+    </div>
+
+    <button onclick="openSeller()">
+        Devenir vendeur
+    </button>
+
+</section>
+
+<footer>
+
+    <div class="footer-grid">
+
+        <div>
+            <h2>ML Market</h2>
+            <p>Votre marketplace au Mali.</p>
+        </div>
+
+        <div>
+            <h3>ML Market</h3>
+            <p>À propos</p>
+            <p>Conditions d'utilisation</p>
+            <p>Politique de confidentialité</p>
+        </div>
+
+        <div>
+            <h3>Aide</h3>
+            <p>Centre d'aide</p>
+            <p>Livraison</p>
+            <p>Paiement</p>
+        </div>
+
+        <div>
+            <h3>Contact</h3>
+            <p>📱 +223 65 62 73 19</p>
+            <p>📧 ismocoul16@gmail.com</p>
+        </div>
+
+    </div>
+
+    <div class="copyright">
+        © 2026 ML Market - Tous droits réservés
+    </div>
+
+</footer>
+
+<!-- PANIER -->
+
+<div id="cartModal" class="modal">
+
+    <div class="modal-content">
+
+        <span class="close" onclick="closeModal('cartModal')">
+            &times;
+        </span>
+
+        <h2>🛒 Mon panier</h2>
+
+        <div id="cartItems"></div>
+
+        <div class="cart-total">
+            Total : <strong><span id="cartTotal">0</span> FCFA</strong>
+        </div>
+
+        <button class="main-btn" onclick="checkout()">
+            Passer la commande
+        </button>
+
+    </div>
+
+</div>
+
+<!-- CONNEXION -->
+
+<div id="loginModal" class="modal">
+
+    <div class="modal-content">
+
+        <span class="close" onclick="closeModal('loginModal')">
+            &times;
+        </span>
+
+        <h2>Connexion</h2>
+
+        <input type="email" id="loginEmail" placeholder="Votre email">
+
+        <input type="password" id="loginPassword" placeholder="Mot de passe">
+
+        <button class="main-btn" onclick="login()">
+            Se connecter
+        </button>
+
+        <p class="register-text">
+            Vous n'avez pas de compte ?
+            <a href="#" onclick="openRegister()">Créer un compte</a>
+        </p>
+
+    </div>
+
+</div>
+
+<!-- INSCRIPTION -->
+
+<div id="registerModal" class="modal">
+
+    <div class="modal-content">
+
+        <span class="close" onclick="closeModal('registerModal')">
+            &times;
+        </span>
+
+        <h2>Créer un compte</h2>
+
+        <input type="text" id="registerName"
+               placeholder="Nom complet">
+
+        <input type="email" id="registerEmail"
+               placeholder="Adresse email">
+
+        <input type="tel" id="registerPhone"
+               placeholder="Téléphone">
+
+        <input type="password" id="registerPassword"
+               placeholder="Mot de passe">
+
+        <button class="main-btn" onclick="register()">
+            Créer mon compte
+        </button>
+
+    </div>
+
+</div>
+
+<!-- VENDEUR -->
+
+<div id="sellerModal" class="modal">
+
+    <div class="modal-content">
+
+        <span class="close" onclick="closeModal('sellerModal')">
+            &times;
+        </span>
+
+        <h2>🏪 Devenir vendeur</h2>
+
+        <input type="text" id="sellerName"
+               placeholder="Nom de votre boutique">
+
+        <input type="tel" id="sellerPhone"
+               placeholder="Téléphone">
+
+        <input type="email" id="sellerEmail"
+               placeholder="Email">
+
+        <button class="main-btn" onclick="createSeller()">
+            Créer ma boutique
+        </button>
+
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
